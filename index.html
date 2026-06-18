@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #faf8f4;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lato', sans-serif;
+    padding: 2rem 1rem;
+  }
+
+  .card {
+    background: #fff;
+    max-width: 520px;
+    width: 100%;
+    padding: 3rem 2.5rem;
+    border: 1px solid #e5ddd0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #b8975a, #d4b87a, #b8975a);
+  }
+
+  .arc-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #6a5a3a;
+    letter-spacing: 0.04em;
+    text-align: left;
+    border-left: 2px solid #c9a96e;
+    padding-left: 0.75rem;
+    margin-bottom: 1.8rem;
+    line-height: 1.5;
+  }
+
+  .microscope-section {
+    text-align: center;
+    margin-bottom: 1.8rem;
+  }
+
+  .microscope-svg {
+    width: 140px;
+    height: 140px;
+    opacity: 0.85;
+  }
+
+  .title-block {
+    text-align: center;
+    margin-bottom: 1.8rem;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: #2a2018;
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+  }
+
+  .script-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 32px;
+    color: #b8975a;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .subtitle {
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: #888;
+    text-transform: uppercase;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 0.5px;
+    background: #ddd0bb;
+  }
+
+  .divider-ornament {
+    color: #c9a96e;
+    font-size: 14px;
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .venue-block {
+    text-align: left;
+  }
+
+  .venue-name {
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #2a2018;
+    margin-bottom: 0.3rem;
+  }
+
+  .venue-address {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .confirm-block {
+    text-align: left;
+    padding-top: 0.8rem;
+  }
+
+  .confirm-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 0.3rem;
+  }
+
+  .confirm-phone {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: #2a2018;
+    margin-top: 0.2rem;
+  }
+
+  .date-block {
+    text-align: center;
+    border-left: 0.5px solid #e5ddd0;
+    padding-left: 1.5rem;
+  }
+
+  .date-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    font-weight: 600;
+    color: #2a2018;
+    line-height: 1;
+  }
+
+  .date-month {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #b8975a;
+    margin-bottom: 0.5rem;
+  }
+
+  .date-year {
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 0.3rem;
+  }
+
+  .date-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #6a5a3a;
+  }
+
+  .rsvp-button {
+    display: block;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 0.85rem;
+    border: 1px solid #c9a96e;
+    background: transparent;
+    color: #b8975a;
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .rsvp-button:hover {
+    background: #b8975a;
+    color: #fff;
+  }
+
+  .corner-tl, .corner-br {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-color: #c9a96e;
+    border-style: solid;
+    opacity: 0.4;
+  }
+
+  .corner-tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+  .corner-br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+
+  <div class="arc-label">
+    Celebremos juntos el brillante final de una etapa llena de dedicación y vocación.
+  </div>
+
+  <div class="microscope-section">
+    <svg class="microscope-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="68" cy="58" r="32" fill="#f5ede0" stroke="#c9a96e" stroke-width="1"/>
+      <circle cx="63" cy="52" r="8" fill="#9b4d6e" opacity="0.85"/>
+      <circle cx="63" cy="52" r="4" fill="#7a3557" opacity="0.6"/>
+      <circle cx="76" cy="50" r="6" fill="#d4895a" opacity="0.7"/>
+      <circle cx="72" cy="63" r="7" fill="#c04040" opacity="0.8"/>
+      <circle cx="58" cy="65" r="5.5" fill="#7a9cc9" opacity="0.75"/>
+      <circle cx="55" cy="54" r="4.5" fill="#8a5ea0" opacity="0.65"/>
+      <circle cx="80" cy="60" r="4" fill="#d4895a" opacity="0.5"/>
+      <rect x="90" y="130" width="40" height="10" rx="2" fill="#c9a96e" opacity="0.5"/>
+      <rect x="104" y="80" width="12" height="55" rx="3" fill="#e0d0b0" stroke="#c9a96e" stroke-width="0.8"/>
+      <rect x="99" y="75" width="22" height="12" rx="3" fill="#d4bc8a" stroke="#c9a96e" stroke-width="0.8"/>
+      <rect x="106" y="55" width="8" height="22" rx="2" fill="#c9a96e" opacity="0.9"/>
+      <path d="M110 95 Q140 100 140 120" stroke="#c9a96e" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <rect x="90" y="120" width="60" height="6" rx="2" fill="#d4bc8a" stroke="#c9a96e" stroke-width="0.8"/>
+      <rect x="107" y="107" width="6" height="14" rx="2" fill="#b8975a"/>
+      <path d="M68 88 Q68 110 110 114" stroke="#c9a96e" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="title-block">
+    <div class="main-title">Despedida de Residentes<br>de Hematología — HNERM</div>
+    <div class="script-title">Hematología</div>
+    <div class="subtitle">Cena de Despedida</div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-ornament">◆</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="details-grid">
+    <div class="venue-block">
+      <div class="venue-name">Restaurante Baco y Vaca</div>
+      <div class="venue-address">
+        Av. Alfredo Benavides 1866<br>
+        Miraflores
+      </div>
+      <div class="confirm-block">
+        <div class="confirm-label">Confirmar antes del 28/05</div>
+        <div class="confirm-phone">984.253.111</div>
+      </div>
+    </div>
+
+    <div class="date-block">
+      <div class="date-day">26</div>
+      <div class="date-month">Jun</div>
+      <div class="date-year">2026</div>
+      <div class="date-time">7:00 pm</div>
+    </div>
+  </div>
+
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSeWumxSOnGDGs3oKY2-la5VBFAoBRWknE6V0XxmcX4UM-plUA/viewform?usp=publish-editor" target="_blank" class="rsvp-button">Confirmar Asistencia</a>
+</div>
+</body>
+</html>
